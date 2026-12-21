@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" style="box-sizing:border-box; scroll-behavior:smooth;">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Travelling Salesperson Problem (Lab) | DAA Portfolio — Amogh Adinavar</title>
+  <script defer="" src="../../js/script.js"></script>
+</head>
+<body style="box-sizing:border-box; margin:0; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; font-size:1rem; line-height:1.7; color:#262b28; background:#f6f7f4; display:flex; flex-direction:column; min-height:100vh;">
+
+<header data-style-max900="min-height:0;" style="box-sizing:border-box; min-height:220px; color:#1f2421; position:relative; overflow:visible; background:linear-gradient(118deg, #fff9d6 0%, #fef0b3 100%); border-bottom:2px solid #e5d283;">
+  <div aria-hidden="true" style="position:absolute; top:0; right:0; bottom:0; left:0; opacity:.45; background:repeating-linear-gradient(35deg, transparent 0 110px, rgba(23,76,60,.05) 111px 113px, transparent 114px 220px); pointer-events:none;"></div>
+  <nav aria-label="Main navigation" data-nav="" data-style-max1050="flex-wrap:wrap; padding:8px 20px;" style="box-sizing:border-box; position:relative; z-index:20; max-width:1360px; margin:0 auto; padding:0 28px; min-height:70px; display:flex; align-items:center; justify-content:space-between; gap:16px;">
+  <a href="../../index.html" data-style-hover="color:#174c3c;" style="box-sizing:border-box; color:#1f2421; text-decoration:none; font-family:Georgia,'Times New Roman',serif; font-size:1.12rem; font-weight:700; letter-spacing:.02em; white-space:nowrap;">Amogh Adinavar <span style="color:#174c3c; font-weight:400; font-size:.95rem;">&middot; DAA</span></a>
+  <button type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle="" data-style-max900="display:block; margin-left:auto; padding:8px 10px;" style="box-sizing:border-box; display:none; background:none; border:0; color:#1f2421; font:inherit; font-size:1rem; cursor:pointer;">&#9776; Menu</button>
+  <ul id="nav-menu" data-style-max1050="order:3; width:100%; justify-content:center; flex-wrap:wrap;" data-style-max900="display:none; flex-direction:column; align-items:stretch; width:100%; order:4; background:#fff9d6; justify-content:flex-start;" data-style-open="display:flex;" style="box-sizing:border-box; list-style:none; margin:0 0 0 auto; padding:0; display:flex; flex-wrap:nowrap; justify-content:flex-end; align-items:center;">
+    <li data-style-max900="border-top:1px solid rgba(31,36,33,.12);" style="box-sizing:border-box; position:relative;"><a href="../../index.html" data-style-hover="background:rgba(23,76,60,.08); box-shadow:inset 0 -3px 0 #174c3c; color:#174c3c;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; padding:12px 16px;" style="box-sizing:border-box; display:block; padding:22px 13px; color:#1f2421; text-decoration:none; font:inherit; font-size:14.2px; white-space:nowrap;">Home</a></li>
+    <li data-style-max900="border-top:1px solid rgba(31,36,33,.12);" style="box-sizing:border-box; position:relative;"><a href="../../introduction.html" data-style-hover="background:rgba(23,76,60,.08); box-shadow:inset 0 -3px 0 #174c3c; color:#174c3c;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; padding:12px 16px;" style="box-sizing:border-box; display:block; padding:22px 13px; color:#1f2421; text-decoration:none; font:inherit; font-size:14.2px; white-space:nowrap;">Introduction</a></li>
+    <li data-dropdown="" data-style-max900="border-top:1px solid rgba(31,36,33,.12);" style="box-sizing:border-box; position:relative;">
+      <button type="button" aria-expanded="false" data-submenu-toggle="" data-style-hover="background:rgba(23,76,60,.08); box-shadow:inset 0 -3px 0 #174c3c; color:#174c3c;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" style="box-sizing:border-box; display:block; padding:22px 13px; color:#1f2421; background:none; border:0; font:inherit; font-size:14.2px; cursor:pointer; white-space:nowrap; background:rgba(23,76,60,.08); box-shadow:inset 0 -3px 0 #174c3c; font-weight:600;">Self-Learning <span aria-hidden="true" style="font-size:12px;">&#9662;</span></button>
+      <ul data-submenu="" data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; border-radius:0;" data-style-open="display:block;" style="box-sizing:border-box; display:none; position:absolute; top:100%; left:0; z-index:60; min-width:220px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 10px 28px rgba(0,0,0,.18); border-radius:3px;">
+        <li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap; position:relative;">
+          <a href="../../self-learning/theory/index.html" data-style-hover="color:#174c3c; background:#f2f5f0;" data-style-max900="padding-left:28px;" style="box-sizing:border-box; display:block; flex:1; padding:10px 16px; color:#2b302d; text-decoration:none; font-size:13.8px; font-weight:600;">Theory</a>
+          <button type="button" aria-expanded="false" aria-label="Show Theory topics" data-submenu-toggle="" data-style-hover="background:#f2f5f0;" style="box-sizing:border-box; background:none; border:0; color:#444; padding:0 14px; cursor:pointer;">&#9656;</button>
+          <ul data-submenu="" data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; border-radius:0;" data-style-open="display:block;" style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:70; min-width:268px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 10px 28px rgba(0,0,0,.18); border-radius:3px;">
+            <li style="box-sizing:border-box;"><a href="../../self-learning/theory/masters-theorem.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Master's Theorem</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/theory/strassens-matrix-multiplication.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Strassen's Matrix Multiplication</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/theory/generating-combinatorial-objects.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Generating Combinatorial Objects</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/theory/topological-sorting.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Topological Sorting</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/theory/skip-lists.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Skip Lists</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/theory/boyer-moore-pattern-matching.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Boyer–Moore Pattern Matching</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/theory/travelling-salesperson-problem.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Travelling Salesperson Problem</a></li>
+          </ul>
+        </li>
+        <li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap; position:relative;">
+          <a href="../../self-learning/laboratory/index.html" data-style-hover="color:#174c3c; background:#f2f5f0;" data-style-max900="padding-left:28px;" style="box-sizing:border-box; display:block; flex:1; padding:10px 16px; color:#2b302d; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.8px; font-weight:600;">Laboratory</a>
+          <button type="button" aria-expanded="false" aria-label="Show Laboratory topics" data-submenu-toggle="" data-style-hover="background:#f2f5f0;" style="box-sizing:border-box; background:none; border:0; border-top:1px solid #edf0ec; color:#444; padding:0 14px; cursor:pointer;">&#9656;</button>
+          <ul data-submenu="" data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; border-radius:0;" data-style-open="display:block;" style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:70; min-width:268px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 10px 28px rgba(0,0,0,.18); border-radius:3px;">
+            <li style="box-sizing:border-box;"><a href="../../self-learning/laboratory/strassens-matrix-multiplication.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Strassen's Matrix Multiplication</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/laboratory/generating-combinatorial-objects.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Generating Combinatorial Objects</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/laboratory/topological-sorting.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Topological Sorting</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/laboratory/skip-lists.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Skip Lists</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/laboratory/boyer-moore-pattern-matching.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Boyer–Moore Pattern Matching</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/laboratory/travelling-salesperson-problem.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Travelling Salesperson Problem</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li data-style-max900="border-top:1px solid rgba(31,36,33,.12);" style="box-sizing:border-box; position:relative;"><a href="../../open-ended-experiment.html" data-style-hover="background:rgba(23,76,60,.08); box-shadow:inset 0 -3px 0 #174c3c; color:#174c3c;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; padding:12px 16px;" style="box-sizing:border-box; display:block; padding:22px 13px; color:#1f2421; text-decoration:none; font:inherit; font-size:14.2px; white-space:nowrap;">Open-Ended</a></li>
+    <li data-style-max900="border-top:1px solid rgba(31,36,33,.12);" style="box-sizing:border-box; position:relative;"><a href="../../learning-reflections.html" data-style-hover="background:rgba(23,76,60,.08); box-shadow:inset 0 -3px 0 #174c3c; color:#174c3c;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; padding:12px 16px;" style="box-sizing:border-box; display:block; padding:22px 13px; color:#1f2421; text-decoration:none; font:inherit; font-size:14.2px; white-space:nowrap;">Reflections</a></li>
+    <li data-style-max900="border-top:1px solid rgba(31,36,33,.12);" style="box-sizing:border-box; position:relative;"><a href="../../about-me.html" data-style-hover="background:rgba(23,76,60,.08); box-shadow:inset 0 -3px 0 #174c3c; color:#174c3c;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; padding:12px 16px;" style="box-sizing:border-box; display:block; padding:22px 13px; color:#1f2421; text-decoration:none; font:inherit; font-size:14.2px; white-space:nowrap;">About Me</a></li>
+    <li style="box-sizing:border-box; position:relative; margin-left:6px;">
+      <button type="button" aria-label="Search portfolio" aria-expanded="false" data-search-toggle="" data-style-hover="color:#174c3c;" style="box-sizing:border-box; background:none; border:1px solid rgba(31,36,33,.30); border-radius:3px; color:#1f2421; padding:5px 10px; font-size:12.5px; cursor:pointer;">Search</button>
+      <form data-search-panel="" data-style-open="display:flex;" style="box-sizing:border-box; display:none; position:absolute; top:125%; right:0; background:#fff; padding:8px; border-radius:3px; box-shadow:0 10px 26px rgba(0,0,0,.22); gap:6px; z-index:80;">
+        <input id="site-search-input" type="search" placeholder="Search topic..." style="box-sizing:border-box; width:190px; padding:6px 9px; border:1px solid #cbd2cb; border-radius:2px; font-size:13px; color:#222;">
+        <button type="submit" style="background:#174c3c; color:#fff; border:0; border-radius:2px; padding:6px 12px; font-size:12.5px; font-weight:600; cursor:pointer;">Go</button>
+      </form>
+    </li>
+  </ul>
+</nav>
+  <div style="box-sizing:border-box; position:relative; z-index:2; max-width:920px; margin:0 auto; padding:24px 24px 40px; text-align:center;">
+    <p style="margin:0 0 10px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#174c3c; font-weight:600;">Self-Learning / Laboratory / Travelling Salesperson Problem</p>
+    <h1 style="box-sizing:border-box; color:#1f2421; font-family:Georgia,'Times New Roman',serif; font-size:clamp(1.85rem,3.6vw,2.75rem); line-height:1.12; font-weight:500; margin:0 auto; letter-spacing:-.025em;">Travelling Salesperson Problem</h1>
+    <p style="margin:10px auto 0; max-width:720px; color:#3d4440; font-size:1rem; line-height:1.6;">Laboratory Implementation &middot; Course Code: [Add Lab Code] &middot; C++ (No STL) Code, Benchmarks &amp; Comparison</p>
+    <span aria-hidden="true" style="display:block; width:64px; height:3px; background:#174c3c; margin:20px auto 0;"></span>
+  </div>
+</header>
+
+<main style="box-sizing:border-box; flex:1; width:100%; max-width:1040px; margin:34px auto 48px; padding:0 20px;">
+  <article data-style-max600="padding:24px 18px;" style="box-sizing:border-box; background:#ffffff; border:1px solid #e1e4de; border-radius:5px; padding:38px 44px; box-shadow:0 2px 10px rgba(18,24,21,0.04);">
+    <h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">1.</span>Introduction &amp; Problem Definition</h2><p style="margin:0 0 12px; font-size:15.5px; line-height:1.78; color:#262b28;">Given an <em>N &times; N</em> directed cost matrix (with <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">INF</code> denoting missing edges), find the minimum-cost Hamiltonian cycle starting and ending at city 0 using least-cost Branch-and-Bound, and compare both wall-clock runtime and nodes explored against brute-force enumeration.</p><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">2.</span>Algorithm / Pseudocode</h2><pre style="background:#f4f6f3; color:#1d2420; border:1px solid #d5dbd3; border-left:4px solid #6a8d73; border-radius:0 4px 4px 0; padding:16px 20px; overflow-x:auto; font-family:Consolas,'Courier New',monospace; font-size:13.2px; line-height:1.6; margin:12px 0 18px;">REDUCE(M):
+  Subtract each finite row minimum, then each finite column minimum; return total subtracted.
+
+SOLVE_TSP_BNB(orig):
+  root = Node(reduced=orig with diag=INF, cost=REDUCE, path=[0])
+  Push root to min-heap PQ; bestCost = INF
+  WHILE PQ not empty:
+      cur = PQ.pop()
+      IF cur.cost &gt;= bestCost: CONTINUE          // prune
+      IF cur.level == n - 1: check edge (cur.vertex -&gt; 0); update bestCost
+      ELSE: for valid nxt, block row/col/back-to-0, reduce, push if LB &lt; bestCost</pre><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">3.</span>C++ Program Implementation</h2><div data-code-wrap="" style="margin:14px 0 20px; border:1px solid #d5dbd3; border-radius:4px; overflow:hidden; background:#f4f6f3;"><div style="background:#e8ece6; border-bottom:1px solid #d5dbd3; padding:7px 14px; display:flex; justify-content:space-between; align-items:center; font-size:12.5px; font-weight:600; color:#2b3630;"><span>tsp_bnb.cpp &nbsp;&middot;&nbsp; C++ (No STL)</span><button type="button" onclick="copyCodeBlock(this)" style="background:#174c3c; color:#ffffff; border:0; border-radius:3px; padding:4px 10px; font-size:11.5px; font-weight:600; cursor:pointer;">Copy Code</button></div><pre style="margin:0; padding:14px 16px; overflow-x:auto; font-family:Consolas,'Courier New',monospace; font-size:12.8px; line-height:1.55; background:#f7f8f6; color:#1f2421;"><code>#include &lt;iostream&gt;
+#include &lt;ctime&gt;
+
+const int INF = 1000000000;
+const int MAXN = 12;
+
+unsigned long rngState = 55UL;
+int randRange(int lo, int hi) {
+    rngState = rngState * 1103515245UL + 12345UL;
+    unsigned long r = (rngState &gt;&gt; 16) &amp; 0x7FFFUL;
+    return lo + static_cast&lt;int&gt;(r % static_cast&lt;unsigned long&gt;(hi - lo + 1));
+}
+
+void printFixed3(double val) {
+    if (val &lt; 0.0) { std::cout &lt;&lt; &quot;-&quot;; val = -val; }
+    long scaled = static_cast&lt;long&gt;(val * 1000.0 + 0.5);
+    long whole = scaled / 1000;
+    long frac = scaled % 1000;
+    std::cout &lt;&lt; whole &lt;&lt; &quot;.&quot;;
+    if (frac &lt; 100) std::cout &lt;&lt; &quot;0&quot;;
+    if (frac &lt; 10) std::cout &lt;&lt; &quot;0&quot;;
+    std::cout &lt;&lt; frac;
+}
+
+struct Node {
+    int reduced[MAXN][MAXN];
+    int path[MAXN + 1];
+    int pathLen;
+    int cost;   // lower bound
+    int vertex; // current city
+    int level;  // edges chosen so far
+};
+
+// Dynamic array-based binary Min-Heap of Node* (replaces library priority queue)
+class MinHeap {
+    Node** data;
+    int sz;
+    int cap;
+    void grow() {
+        int newCap = cap * 2;
+        Node** nd = new Node*[newCap];
+        for (int i = 0; i &lt; sz; ++i) nd[i] = data[i];
+        delete[] data;
+        data = nd;
+        cap = newCap;
+    }
+public:
+    MinHeap(int initialCap = 64) : sz(0), cap(initialCap) {
+        data = new Node*[cap];
+    }
+    ~MinHeap() {
+        for (int i = 0; i &lt; sz; ++i) delete data[i];
+        delete[] data;
+    }
+    bool empty() const { return sz == 0; }
+    void push(Node* node) {
+        if (sz == cap) grow();
+        int i = sz++;
+        data[i] = node;
+        while (i &gt; 0) {
+            int p = (i - 1) / 2;
+            if (data[p]-&gt;cost &lt;= data[i]-&gt;cost) break;
+            Node* tmp = data[p]; data[p] = data[i]; data[i] = tmp;
+            i = p;
+        }
+    }
+    Node* pop() {
+        Node* top = data[0];
+        data[0] = data[--sz];
+        int i = 0;
+        while (true) {
+            int l = 2 * i + 1, r = 2 * i + 2, smallest = i;
+            if (l &lt; sz &amp;&amp; data[l]-&gt;cost &lt; data[smallest]-&gt;cost) smallest = l;
+            if (r &lt; sz &amp;&amp; data[r]-&gt;cost &lt; data[smallest]-&gt;cost) smallest = r;
+            if (smallest == i) break;
+            Node* tmp = data[i]; data[i] = data[smallest]; data[smallest] = tmp;
+            i = smallest;
+        }
+        return top;
+    }
+};
+
+// Reduce rows and columns in-place, returning total reduction cost
+int reduceMatrix(int m[MAXN][MAXN], int n) {
+    int reduction = 0;
+    for (int i = 0; i &lt; n; ++i) {
+        int rmin = INF;
+        for (int j = 0; j &lt; n; ++j)
+            if (m[i][j] &lt; rmin) rmin = m[i][j];
+        if (rmin != INF &amp;&amp; rmin &gt; 0) {
+            reduction += rmin;
+            for (int j = 0; j &lt; n; ++j)
+                if (m[i][j] != INF) m[i][j] -= rmin;
+        }
+    }
+    for (int j = 0; j &lt; n; ++j) {
+        int cmin = INF;
+        for (int i = 0; i &lt; n; ++i)
+            if (m[i][j] &lt; cmin) cmin = m[i][j];
+        if (cmin != INF &amp;&amp; cmin &gt; 0) {
+            reduction += cmin;
+            for (int i = 0; i &lt; n; ++i)
+                if (m[i][j] != INF) m[i][j] -= cmin;
+        }
+    }
+    return reduction;
+}
+
+struct TSPResult {
+    int bestCost;
+    int bestPath[MAXN + 1];
+    int pathLen;
+    long nodesExpanded;
+};
+
+TSPResult solveTSP_BnB(const int orig[MAXN][MAXN], int n) {
+    TSPResult res;
+    res.bestCost = INF;
+    res.pathLen = 0;
+    res.nodesExpanded = 0;
+    if (n &lt;= 1) {
+        res.bestCost = 0;
+        res.bestPath[0] = 0;
+        res.pathLen = 1;
+        res.nodesExpanded = 1;
+        return res;
+    }
+
+    MinHeap pq(256);
+    Node* root = new Node();
+    for (int i = 0; i &lt; n; ++i) {
+        for (int j = 0; j &lt; n; ++j)
+            root-&gt;reduced[i][j] = (i == j) ? INF : orig[i][j];
+    }
+    root-&gt;cost = reduceMatrix(root-&gt;reduced, n);
+    root-&gt;path[0] = 0;
+    root-&gt;pathLen = 1;
+    root-&gt;vertex = 0;
+    root-&gt;level = 0;
+    pq.push(root);
+
+    while (!pq.empty()) {
+        Node* cur = pq.pop();
+        if (cur-&gt;cost &gt;= res.bestCost) {
+            delete cur;
+            continue; // prune non-promising branch
+        }
+        ++res.nodesExpanded;
+
+        if (cur-&gt;level == n - 1) {
+            int backCost = orig[cur-&gt;vertex][0];
+            if (backCost &lt; INF) {
+                int total = 0;
+                for (int i = 0; i &lt; n - 1; ++i)
+                    total += orig[cur-&gt;path[i]][cur-&gt;path[i + 1]];
+                total += backCost;
+                if (total &lt; res.bestCost) {
+                    res.bestCost = total;
+                    for (int i = 0; i &lt; cur-&gt;pathLen; ++i) res.bestPath[i] = cur-&gt;path[i];
+                    res.bestPath[cur-&gt;pathLen] = 0;
+                    res.pathLen = cur-&gt;pathLen + 1;
+                }
+            }
+            delete cur;
+            continue;
+        }
+
+        for (int nxt = 0; nxt &lt; n; ++nxt) {
+            if (cur-&gt;reduced[cur-&gt;vertex][nxt] == INF) continue;
+            Node* child = new Node();
+            for (int r = 0; r &lt; n; ++r)
+                for (int c = 0; c &lt; n; ++c)
+                    child-&gt;reduced[r][c] = cur-&gt;reduced[r][c];
+            int edgeRed = child-&gt;reduced[cur-&gt;vertex][nxt];
+            // Block outgoing row, incoming column, and premature return to city 0
+            for (int k = 0; k &lt; n; ++k) {
+                child-&gt;reduced[cur-&gt;vertex][k] = INF;
+                child-&gt;reduced[k][nxt] = INF;
+            }
+            child-&gt;reduced[nxt][0] = INF;
+            child-&gt;cost = cur-&gt;cost + edgeRed + reduceMatrix(child-&gt;reduced, n);
+            if (child-&gt;cost &lt; res.bestCost) {
+                for (int i = 0; i &lt; cur-&gt;pathLen; ++i) child-&gt;path[i] = cur-&gt;path[i];
+                child-&gt;path[cur-&gt;pathLen] = nxt;
+                child-&gt;pathLen = cur-&gt;pathLen + 1;
+                child-&gt;vertex = nxt;
+                child-&gt;level = cur-&gt;level + 1;
+                pq.push(child);
+            } else {
+                delete child;
+            }
+        }
+        delete cur;
+    }
+    return res;
+}
+
+// Recursive permutation search for straightforward brute-force TSP (replaces library permutation helper)
+void bruteForceRec(const int orig[MAXN][MAXN], int n, int* perm, int idx, TSPResult&amp; res) {
+    if (idx == n - 1) {
+        ++res.nodesExpanded;
+        int curCost = orig[0][perm[0]];
+        if (curCost &gt;= INF) return;
+        for (int i = 0; i &lt; n - 2; ++i) {
+            if (orig[perm[i]][perm[i + 1]] &gt;= INF) return;
+            curCost += orig[perm[i]][perm[i + 1]];
+        }
+        if (orig[perm[n - 2]][0] &gt;= INF) return;
+        curCost += orig[perm[n - 2]][0];
+        if (curCost &lt; res.bestCost) {
+            res.bestCost = curCost;
+            res.bestPath[0] = 0;
+            for (int i = 0; i &lt; n - 1; ++i) res.bestPath[i + 1] = perm[i];
+            res.bestPath[n] = 0;
+            res.pathLen = n + 1;
+        }
+        return;
+    }
+    for (int i = idx; i &lt; n - 1; ++i) {
+        int tmp = perm[idx]; perm[idx] = perm[i]; perm[i] = tmp;
+        bruteForceRec(orig, n, perm, idx + 1, res);
+        tmp = perm[idx]; perm[idx] = perm[i]; perm[i] = tmp;
+    }
+}
+
+TSPResult solveTSP_BruteForce(const int orig[MAXN][MAXN], int n) {
+    TSPResult res;
+    res.bestCost = INF;
+    res.pathLen = 0;
+    res.nodesExpanded = 0;
+    int perm[MAXN];
+    for (int i = 1; i &lt; n; ++i) perm[i - 1] = i;
+    bruteForceRec(orig, n, perm, 0, res);
+    return res;
+}
+
+void printPath(const int* p, int len) {
+    for (int i = 0; i &lt; len; ++i)
+        std::cout &lt;&lt; p[i] &lt;&lt; (i + 1 &lt; len ? &quot; -&gt; &quot; : &quot;&quot;);
+}
+
+int main() {
+    std::cout &lt;&lt; &quot;=== Test Case 1: 4-City Classic Asymmetric Matrix ===\n&quot;;
+    int c4[MAXN][MAXN] = {
+        {INF, 10, 15, 20},
+        {5, INF, 9, 10},
+        {6, 13, INF, 12},
+        {8, 8, 9, INF}
+    };
+    TSPResult bnb1 = solveTSP_BnB(c4, 4);
+    TSPResult bf1 = solveTSP_BruteForce(c4, 4);
+    std::cout &lt;&lt; &quot;B&amp;B Cost=&quot; &lt;&lt; bnb1.bestCost &lt;&lt; &quot; Path: &quot;; printPath(bnb1.bestPath, bnb1.pathLen);
+    std::cout &lt;&lt; &quot; (nodes=&quot; &lt;&lt; bnb1.nodesExpanded &lt;&lt; &quot;) | BF Cost=&quot; &lt;&lt; bf1.bestCost
+              &lt;&lt; &quot; (tours=&quot; &lt;&lt; bf1.nodesExpanded &lt;&lt; &quot;) | &quot; &lt;&lt; (bnb1.bestCost == bf1.bestCost ? &quot;PASS&quot; : &quot;FAIL&quot;) &lt;&lt; &quot;\n\n&quot;;
+
+    std::cout &lt;&lt; &quot;=== Test Case 2: 5-City Asymmetric Matrix ===\n&quot;;
+    int c5[MAXN][MAXN] = {
+        {INF, 20, 30, 10, 11},
+        {15, INF, 16, 4, 2},
+        {3, 5, INF, 2, 4},
+        {19, 6, 18, INF, 3},
+        {16, 4, 7, 16, INF}
+    };
+    TSPResult bnb2 = solveTSP_BnB(c5, 5);
+    TSPResult bf2 = solveTSP_BruteForce(c5, 5);
+    std::cout &lt;&lt; &quot;B&amp;B Cost=&quot; &lt;&lt; bnb2.bestCost &lt;&lt; &quot; Path: &quot;; printPath(bnb2.bestPath, bnb2.pathLen);
+    std::cout &lt;&lt; &quot; (nodes=&quot; &lt;&lt; bnb2.nodesExpanded &lt;&lt; &quot;) | BF Cost=&quot; &lt;&lt; bf2.bestCost
+              &lt;&lt; &quot; (tours=&quot; &lt;&lt; bf2.nodesExpanded &lt;&lt; &quot;) | &quot; &lt;&lt; (bnb2.bestCost == bf2.bestCost ? &quot;PASS&quot; : &quot;FAIL&quot;) &lt;&lt; &quot;\n\n&quot;;
+
+    std::cout &lt;&lt; &quot;=== Test Case 3: 2-City Boundary ===\n&quot;;
+    int c2[MAXN][MAXN] = {
+        {INF, 14},
+        {9, INF}
+    };
+    TSPResult bnb3 = solveTSP_BnB(c2, 2);
+    std::cout &lt;&lt; &quot;Cost=&quot; &lt;&lt; bnb3.bestCost &lt;&lt; &quot; (expected 23) | &quot; &lt;&lt; (bnb3.bestCost == 23 ? &quot;PASS&quot; : &quot;FAIL&quot;) &lt;&lt; &quot;\n\n&quot;;
+
+    std::cout &lt;&lt; &quot;=== Test Case 4: Unreachable Return Edge (No Tour) ===\n&quot;;
+    int cNo[MAXN][MAXN] = {
+        {INF, 5, INF},
+        {INF, INF, 6},
+        {INF, INF, INF}
+    };
+    TSPResult bnb4 = solveTSP_BnB(cNo, 3);
+    std::cout &lt;&lt; &quot;Result: &quot; &lt;&lt; (bnb4.bestCost == INF ? &quot;NO FEASIBLE TOUR (PASS)&quot; : &quot;FAIL&quot;) &lt;&lt; &quot;\n\n&quot;;
+
+    std::cout &lt;&lt; &quot;=== Benchmark (ms): Branch-and-Bound vs Brute Force (random costs 5..60) ===\n&quot;;
+    int sizes[5] = {4, 6, 8, 9, 10};
+    for (int idx = 0; idx &lt; 5; ++idx) {
+        int n = sizes[idx];
+        int mat[MAXN][MAXN];
+        for (int i = 0; i &lt; n; ++i)
+            for (int j = 0; j &lt; n; ++j)
+                mat[i][j] = (i == j) ? INF : randRange(5, 60);
+
+        int repsB = (n &lt;= 4) ? 20000 : ((n &lt;= 6) ? 10000 : ((n &lt;= 8) ? 4000 : ((n &lt;= 9) ? 1000 : 500)));
+        TSPResult rb;
+        std::clock_t t0 = std::clock();
+        for (int r = 0; r &lt; repsB; ++r) rb = solveTSP_BnB(mat, n);
+        std::clock_t t1 = std::clock();
+        double bnbMs = (1000.0 * (t1 - t0) / CLOCKS_PER_SEC) / repsB;
+
+        int repsF = (n &lt;= 4) ? 40000 : ((n &lt;= 6) ? 10000 : ((n &lt;= 8) ? 300 : ((n &lt;= 9) ? 30 : 4)));
+        TSPResult rf;
+        std::clock_t f0 = std::clock();
+        for (int r = 0; r &lt; repsF; ++r) rf = solveTSP_BruteForce(mat, n);
+        std::clock_t f1 = std::clock();
+        double bfMs = (1000.0 * (f1 - f0) / CLOCKS_PER_SEC) / repsF;
+
+        if (rb.bestCost != rf.bestCost) std::cerr &lt;&lt; &quot;Mismatch!\n&quot;;
+        std::cout &lt;&lt; &quot;N=&quot; &lt;&lt; n &lt;&lt; &quot; bnb_ms=&quot;; printFixed3(bnbMs);
+        std::cout &lt;&lt; &quot; bnb_nodes=&quot; &lt;&lt; rb.nodesExpanded &lt;&lt; &quot; bf_ms=&quot;; printFixed3(bfMs);
+        std::cout &lt;&lt; &quot; bf_tours=&quot; &lt;&lt; rf.nodesExpanded &lt;&lt; &quot; opt=&quot; &lt;&lt; rb.bestCost &lt;&lt; &quot;\n&quot;;
+    }
+    return 0;
+}</code></pre></div><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">4.</span>Sample Input &amp; Output</h2><pre style="background:#1c2320; color:#dde7df; border:1px solid #111714; border-radius:4px; padding:16px 20px; overflow-x:auto; font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.6; margin:12px 0 18px;">=== Test Case 1: 4-City Classic Asymmetric Matrix ===
+B&amp;B Cost=35 Path: 0 -&gt; 1 -&gt; 3 -&gt; 2 -&gt; 0 (nodes=4) | BF Cost=35 (tours=6) | PASS
+
+=== Test Case 2: 5-City Asymmetric Matrix ===
+B&amp;B Cost=28 Path: 0 -&gt; 3 -&gt; 1 -&gt; 4 -&gt; 2 -&gt; 0 (nodes=5) | BF Cost=28 (tours=24) | PASS
+
+=== Test Case 3: 2-City Boundary ===
+Cost=23 (expected 23) | PASS
+
+=== Test Case 4: Unreachable Return Edge (No Tour) ===
+Result: NO FEASIBLE TOUR (PASS)
+
+=== Benchmark (ms): Branch-and-Bound vs Brute Force (random costs 5..60) ===
+N=4 bnb_ms=0.001 bnb_nodes=4 bf_ms=0.000 bf_tours=6 opt=104
+N=6 bnb_ms=0.003 bnb_nodes=6 bf_ms=0.003 bf_tours=120 opt=123
+N=8 bnb_ms=0.008 bnb_nodes=8 bf_ms=0.167 bf_tours=5040 opt=109
+N=9 bnb_ms=0.040 bnb_nodes=21 bf_ms=1.333 bf_tours=40320 opt=160
+N=10 bnb_ms=0.040 bnb_nodes=24 bf_ms=10.000 bf_tours=362880 opt=100</pre><div style="border:1px dashed #a9b2aa; background:#fafbf9; padding:14px 18px; margin:14px 0; text-align:center; font-size:13.5px; color:#5c645f; border-radius:4px;">Screenshot placeholder: attach local terminal output from running <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">./tsp_bnb</code> here.</div><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">5.</span>Dry Run / Execution Trace (TC1: 4-City Matrix)</h2><ul style="margin:8px 0 14px; padding-left:24px; font-size:15.5px; line-height:1.78; color:#262b28;"><li style="margin-bottom:6px;"><strong>Root Reduction:</strong> row minimums <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">[10, 5, 6, 8]</code> (29) + column minimums <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">[0, 0, 1, 5]</code> (6) &rarr; <strong>Root LB = 35</strong>.</li><li style="margin-bottom:6px;"><strong>Children of 0:</strong> <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">0 &rarr; 1 (LB = 35)</code>, <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">0 &rarr; 2 (LB = 40)</code>, <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">0 &rarr; 3 (LB = 40)</code>.</li><li style="margin-bottom:6px;">Min-heap pops <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">0 &rarr; 1 (35)</code> and reaches optimal tour <strong><code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">0 &rarr; 1 &rarr; 3 &rarr; 2 &rarr; 0</code></strong> = 10 + 10 + 9 + 6 = <strong>35</strong>.</li><li style="margin-bottom:6px;">Both remaining queued nodes (LB = 40 &ge; 35) are pruned immediately — only <strong>4 nodes expanded</strong> versus 6 brute-force tours.</li></ul><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">6.</span>Test Cases (Normal, Boundary &amp; Special)</h2><div style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse; margin:14px 0 18px; font-size:14.2px; background:#ffffff; border:1px solid #e1e4de;"><thead><tr><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">ID</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">Category</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">Input</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">Expected</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">Actual (B&amp;B)</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">Status</th></tr></thead><tbody><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">TC1</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">Normal (4-city)</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">Classic asymmetric 4&times;4</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">Cost 35</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;"><code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">0&rarr;1&rarr;3&rarr;2&rarr;0 (35)</code></td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;"><span style="display:inline-block; background:#e6efe7; color:#174c3c; border:1px solid #bfd3c2; padding:2px 9px; border-radius:3px; font-size:11.5px; font-weight:700; letter-spacing:0.04em;">PASS</span></td></tr><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">TC2</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">Normal (5-city)</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">Asymmetric 5&times;5</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">Cost 28</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;"><code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">0&rarr;3&rarr;1&rarr;4&rarr;2&rarr;0 (28)</code></td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;"><span style="display:inline-block; background:#e6efe7; color:#174c3c; border:1px solid #bfd3c2; padding:2px 9px; border-radius:3px; font-size:11.5px; font-weight:700; letter-spacing:0.04em;">PASS</span></td></tr><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">TC3</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">Boundary (2-city)</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">[[&infin;,14],[9,&infin;]]</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">Cost 23</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">23</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;"><span style="display:inline-block; background:#e6efe7; color:#174c3c; border:1px solid #bfd3c2; padding:2px 9px; border-radius:3px; font-size:11.5px; font-weight:700; letter-spacing:0.04em;">PASS</span></td></tr><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">TC4</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">Special (Disconnected)</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">Missing return edge to 0</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">No tour</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">NO FEASIBLE TOUR</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;"><span style="display:inline-block; background:#e6efe7; color:#174c3c; border:1px solid #bfd3c2; padding:2px 9px; border-radius:3px; font-size:11.5px; font-weight:700; letter-spacing:0.04em;">PASS</span></td></tr></tbody></table></div><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">7.</span>Time Complexity Analysis</h2><p style="margin:0 0 12px; font-size:15.5px; line-height:1.78; color:#262b28;"><strong>Worst Case:</strong> <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">O(n&sup2; &middot; n!)</code> (NP-hard when weights defeat pruning); in practice far fewer states are expanded than brute force's strict <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">&Theta;(n &middot; (n-1)!)</code>.</p><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">8.</span>Space Complexity Analysis</h2><p style="margin:0 0 12px; font-size:15.5px; line-height:1.78; color:#262b28;">Priority queue maintains active reduced <em>n &times; n</em> matrices (exponential worst-case growth), whereas brute force uses only <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">O(n)</code> extra memory.</p><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">9.</span>Performance Observation (Table &amp; Graph)</h2><div style="background:#f7f5ef; border-left:3px solid #8c7a5b; padding:12px 16px; margin:14px 0; font-size:14px; line-height:1.65; color:#423c31;"><strong>Measurement Environment:</strong> Timings and console outputs were captured by compiling the plain C++ source (no STL containers or helper libraries; only <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">&lt;iostream&gt;</code> and <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">&lt;ctime&gt;</code>) with <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">g++ 12.2.0 -O2 -Wall -Wextra</code> (verified warning-free with <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">-std=c++98 -Wpedantic</code>) on Linux. Short runs are averaged across multiple repetitions to smooth <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">clock()</code> granularity. Re-run locally on your machine if faculty requests personal terminal screenshots.</div><div style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse; margin:14px 0 18px; font-size:14.2px; background:#ffffff; border:1px solid #e1e4de;"><thead><tr><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">Cities (N)</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">B&amp;B Time (ms)</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">B&amp;B Nodes Expanded</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">Brute Force (ms)</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">BF Tours Checked</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">Optimal Cost</th></tr></thead><tbody><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">4</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">0.001</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">4</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">0.000</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">6</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">104</td></tr><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">6</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">0.003</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">6</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">0.003</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">120</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">123</td></tr><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">8</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">0.008</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">8</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">0.167</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">5040</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">109</td></tr><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">9</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">0.040</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">21</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">1.333</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">40320</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">160</td></tr><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">10</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">0.040</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">24</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">10.000</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">362880</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">100</td></tr></tbody></table></div><svg viewBox="0 0 680 275" width="100%" style="max-width:680px;height:auto;display:block;margin:14px auto;background:#fafbf9;border:1px solid #e1e4de;border-radius:4px;" xmlns="http://www.w3.org/2000/svg">
+<text x="340.0" y="24" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#174c3c">TSP Runtime: Least-Cost Branch-and-Bound vs Brute Force</text>
+<line x1="64" y1="219.0" x2="656" y2="219.0" stroke="#e3e6e0" stroke-width="1"/>
+<text x="55" y="223.0" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#5c645f">0</text>
+<line x1="64" y1="175.2" x2="656" y2="175.2" stroke="#e3e6e0" stroke-width="1"/>
+<text x="55" y="179.2" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#5c645f">3</text>
+<line x1="64" y1="131.5" x2="656" y2="131.5" stroke="#e3e6e0" stroke-width="1"/>
+<text x="55" y="135.5" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#5c645f">6</text>
+<line x1="64" y1="87.8" x2="656" y2="87.8" stroke="#e3e6e0" stroke-width="1"/>
+<text x="55" y="91.8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#5c645f">9</text>
+<line x1="64" y1="44.0" x2="656" y2="44.0" stroke="#e3e6e0" stroke-width="1"/>
+<text x="55" y="48.0" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#5c645f">12</text>
+<line x1="64" y1="44" x2="64" y2="219" stroke="#8d9690" stroke-width="1.1"/>
+<line x1="64" y1="219" x2="656" y2="219" stroke="#8d9690" stroke-width="1.1"/>
+<text transform="rotate(-90)" x="-131.5" y="17" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#5c645f">Time (ms)</text>
+<text x="64.0" y="237" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#464d49">N=4</text>
+<text x="212.0" y="237" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#464d49">N=6</text>
+<text x="360.0" y="237" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#464d49">N=8</text>
+<text x="508.0" y="237" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#464d49">N=9</text>
+<text x="656.0" y="237" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#464d49">N=10</text>
+<path d="M64.0,219.0 L212.0,219.0 L360.0,216.5 L508.0,198.7 L656.0,66.8" fill="none" stroke="#262b28" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="219.0" r="3.8" fill="#262b28" stroke="#fff" stroke-width="1.2"><title>Brute Force (ms): 0.0</title></circle>
+<circle cx="212.0" cy="219.0" r="3.8" fill="#262b28" stroke="#fff" stroke-width="1.2"><title>Brute Force (ms): 0.003</title></circle>
+<circle cx="360.0" cy="216.5" r="3.8" fill="#262b28" stroke="#fff" stroke-width="1.2"><title>Brute Force (ms): 0.167</title></circle>
+<circle cx="508.0" cy="198.7" r="3.8" fill="#262b28" stroke="#fff" stroke-width="1.2"><title>Brute Force (ms): 1.333</title></circle>
+<circle cx="656.0" cy="66.8" r="3.8" fill="#262b28" stroke="#fff" stroke-width="1.2"><title>Brute Force (ms): 10.0</title></circle>
+<path d="M64.0,219.0 L212.0,219.0 L360.0,218.9 L508.0,218.4 L656.0,218.4" fill="none" stroke="#174c3c" stroke-width="2.2" stroke-dasharray="6,3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="219.0" r="3.8" fill="#174c3c" stroke="#fff" stroke-width="1.2"><title>Branch-and-Bound (ms): 0.001</title></circle>
+<circle cx="212.0" cy="219.0" r="3.8" fill="#174c3c" stroke="#fff" stroke-width="1.2"><title>Branch-and-Bound (ms): 0.003</title></circle>
+<circle cx="360.0" cy="218.9" r="3.8" fill="#174c3c" stroke="#fff" stroke-width="1.2"><title>Branch-and-Bound (ms): 0.008</title></circle>
+<circle cx="508.0" cy="218.4" r="3.8" fill="#174c3c" stroke="#fff" stroke-width="1.2"><title>Branch-and-Bound (ms): 0.04</title></circle>
+<circle cx="656.0" cy="218.4" r="3.8" fill="#174c3c" stroke="#fff" stroke-width="1.2"><title>Branch-and-Bound (ms): 0.04</title></circle>
+<line x1="64.0" y1="257" x2="82.0" y2="257" stroke="#262b28" stroke-width="2.6"/>
+<text x="88.0" y="261" font-family="Segoe UI,Arial,sans-serif" font-size="11" fill="#2b302d">Brute Force (ms)</text>
+<line x1="210.8" y1="257" x2="228.8" y2="257" stroke="#174c3c" stroke-width="2.6" stroke-dasharray="6,3"/>
+<text x="234.8" y="261" font-family="Segoe UI,Arial,sans-serif" font-size="11" fill="#2b302d">Branch-and-Bound (ms)</text>
+</svg><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">10.</span>Comparison with Brute Force</h2><p style="margin:0 0 12px; font-size:15.5px; line-height:1.78; color:#262b28;">For tiny graphs (<code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">N &le; 6</code>), straightforward recursive brute force matches Branch-and-Bound (0.003 ms vs 0.003 ms at <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">N = 6</code>) because copying reduced matrices into the manual binary min-heap carries constant overhead. Curves diverge sharply by <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">N = 8</code> (0.008 ms vs 0.167 ms), and at <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">N = 10</code> Branch-and-Bound ran ~250&times; faster (0.040 ms vs 10.000 ms), expanding only <strong>24 nodes</strong> instead of checking all <strong>362,880 tours</strong>.</p><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">11.</span>Brief Conclusion</h2><p style="margin:0 0 12px; font-size:15.5px; line-height:1.78; color:#262b28;">Matrix-reduction Branch-and-Bound implemented with a manual binary min-heap preserves exact optimality while pruning over 99.9% of search states at <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">N = 10</code>. Beyond ~15–20 cities, dynamic programming (Held–Karp) or approximation heuristics are preferred.</p><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;">References</h2><ul style="margin:8px 0 14px; padding-left:24px; font-size:15.5px; line-height:1.78; color:#262b28;"><li style="margin-bottom:6px;">Anany Levitin, <em>Introduction to the Design and Analysis of Algorithms</em>, Chapter 12 (Branch-and-Bound).</li><li style="margin-bottom:6px;">J. D. C. Little et al., &ldquo;An Algorithm for the Traveling Salesman Problem,&rdquo; <em>Operations Research</em>, 11(6), 1963.</li><li style="margin-bottom:6px;">Source file: <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">cpp_sources/tsp_bnb.cpp</code> (upload to Google Drive / GitHub with &ldquo;Anyone with the link can view&rdquo; and paste share link here).</li></ul></main>
+
+<footer style="box-sizing:border-box; background:#1c2320; color:rgba(255,255,255,.78); text-align:center; padding:22px 20px; font-size:13.2px; border-top:3px solid #174c3c;">
+  <p style="margin:0 0 4px;"><strong style="color:#fff; font-family:Georgia,'Times New Roman',serif; letter-spacing:.02em;">Amogh Adinavar</strong> (456_AmoghAdinavar) &nbsp;&middot;&nbsp; USN: 01FE25BCS291 &nbsp;&middot;&nbsp; Roll No. 456 (Div D)</p>
+  <p style="margin:0; color:rgba(255,255,255,.6);">Design and Analysis of Algorithms Portfolio &middot; Semester III &middot; KLE Technological University, Hubballi &middot; &copy; <span id="year">2026</span></p>
+</footer>
+
+</body>
+</html>
