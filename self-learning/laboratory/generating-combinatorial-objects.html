@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" style="box-sizing:border-box; scroll-behavior:smooth;">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Generating Combinatorial Objects (Lab) | DAA Portfolio — Amogh Adinavar</title>
+  <script defer="" src="../../js/script.js"></script>
+</head>
+<body style="box-sizing:border-box; margin:0; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; font-size:1rem; line-height:1.7; color:#262b28; background:#f6f7f4; display:flex; flex-direction:column; min-height:100vh;">
+
+<header data-style-max900="min-height:0;" style="box-sizing:border-box; min-height:220px; color:#1f2421; position:relative; overflow:visible; background:linear-gradient(118deg, #fff9d6 0%, #fef0b3 100%); border-bottom:2px solid #e5d283;">
+  <div aria-hidden="true" style="position:absolute; top:0; right:0; bottom:0; left:0; opacity:.45; background:repeating-linear-gradient(35deg, transparent 0 110px, rgba(23,76,60,.05) 111px 113px, transparent 114px 220px); pointer-events:none;"></div>
+  <nav aria-label="Main navigation" data-nav="" data-style-max1050="flex-wrap:wrap; padding:8px 20px;" style="box-sizing:border-box; position:relative; z-index:20; max-width:1360px; margin:0 auto; padding:0 28px; min-height:70px; display:flex; align-items:center; justify-content:space-between; gap:16px;">
+  <a href="../../index.html" data-style-hover="color:#174c3c;" style="box-sizing:border-box; color:#1f2421; text-decoration:none; font-family:Georgia,'Times New Roman',serif; font-size:1.12rem; font-weight:700; letter-spacing:.02em; white-space:nowrap;">Amogh Adinavar <span style="color:#174c3c; font-weight:400; font-size:.95rem;">&middot; DAA</span></a>
+  <button type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle="" data-style-max900="display:block; margin-left:auto; padding:8px 10px;" style="box-sizing:border-box; display:none; background:none; border:0; color:#1f2421; font:inherit; font-size:1rem; cursor:pointer;">&#9776; Menu</button>
+  <ul id="nav-menu" data-style-max1050="order:3; width:100%; justify-content:center; flex-wrap:wrap;" data-style-max900="display:none; flex-direction:column; align-items:stretch; width:100%; order:4; background:#fff9d6; justify-content:flex-start;" data-style-open="display:flex;" style="box-sizing:border-box; list-style:none; margin:0 0 0 auto; padding:0; display:flex; flex-wrap:nowrap; justify-content:flex-end; align-items:center;">
+    <li data-style-max900="border-top:1px solid rgba(31,36,33,.12);" style="box-sizing:border-box; position:relative;"><a href="../../index.html" data-style-hover="background:rgba(23,76,60,.08); box-shadow:inset 0 -3px 0 #174c3c; color:#174c3c;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; padding:12px 16px;" style="box-sizing:border-box; display:block; padding:22px 13px; color:#1f2421; text-decoration:none; font:inherit; font-size:14.2px; white-space:nowrap;">Home</a></li>
+    <li data-style-max900="border-top:1px solid rgba(31,36,33,.12);" style="box-sizing:border-box; position:relative;"><a href="../../introduction.html" data-style-hover="background:rgba(23,76,60,.08); box-shadow:inset 0 -3px 0 #174c3c; color:#174c3c;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; padding:12px 16px;" style="box-sizing:border-box; display:block; padding:22px 13px; color:#1f2421; text-decoration:none; font:inherit; font-size:14.2px; white-space:nowrap;">Introduction</a></li>
+    <li data-dropdown="" data-style-max900="border-top:1px solid rgba(31,36,33,.12);" style="box-sizing:border-box; position:relative;">
+      <button type="button" aria-expanded="false" data-submenu-toggle="" data-style-hover="background:rgba(23,76,60,.08); box-shadow:inset 0 -3px 0 #174c3c; color:#174c3c;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; text-align:left; padding:12px 16px;" style="box-sizing:border-box; display:block; padding:22px 13px; color:#1f2421; background:none; border:0; font:inherit; font-size:14.2px; cursor:pointer; white-space:nowrap; background:rgba(23,76,60,.08); box-shadow:inset 0 -3px 0 #174c3c; font-weight:600;">Self-Learning <span aria-hidden="true" style="font-size:12px;">&#9662;</span></button>
+      <ul data-submenu="" data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; border-radius:0;" data-style-open="display:block;" style="box-sizing:border-box; display:none; position:absolute; top:100%; left:0; z-index:60; min-width:220px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 10px 28px rgba(0,0,0,.18); border-radius:3px;">
+        <li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap; position:relative;">
+          <a href="../../self-learning/theory/index.html" data-style-hover="color:#174c3c; background:#f2f5f0;" data-style-max900="padding-left:28px;" style="box-sizing:border-box; display:block; flex:1; padding:10px 16px; color:#2b302d; text-decoration:none; font-size:13.8px; font-weight:600;">Theory</a>
+          <button type="button" aria-expanded="false" aria-label="Show Theory topics" data-submenu-toggle="" data-style-hover="background:#f2f5f0;" style="box-sizing:border-box; background:none; border:0; color:#444; padding:0 14px; cursor:pointer;">&#9656;</button>
+          <ul data-submenu="" data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; border-radius:0;" data-style-open="display:block;" style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:70; min-width:268px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 10px 28px rgba(0,0,0,.18); border-radius:3px;">
+            <li style="box-sizing:border-box;"><a href="../../self-learning/theory/masters-theorem.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Master's Theorem</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/theory/strassens-matrix-multiplication.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Strassen's Matrix Multiplication</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/theory/generating-combinatorial-objects.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Generating Combinatorial Objects</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/theory/topological-sorting.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Topological Sorting</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/theory/skip-lists.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Skip Lists</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/theory/boyer-moore-pattern-matching.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Boyer–Moore Pattern Matching</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/theory/travelling-salesperson-problem.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Travelling Salesperson Problem</a></li>
+          </ul>
+        </li>
+        <li data-dropdown="" style="box-sizing:border-box; display:flex; flex-wrap:wrap; position:relative;">
+          <a href="../../self-learning/laboratory/index.html" data-style-hover="color:#174c3c; background:#f2f5f0;" data-style-max900="padding-left:28px;" style="box-sizing:border-box; display:block; flex:1; padding:10px 16px; color:#2b302d; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.8px; font-weight:600;">Laboratory</a>
+          <button type="button" aria-expanded="false" aria-label="Show Laboratory topics" data-submenu-toggle="" data-style-hover="background:#f2f5f0;" style="box-sizing:border-box; background:none; border:0; border-top:1px solid #edf0ec; color:#444; padding:0 14px; cursor:pointer;">&#9656;</button>
+          <ul data-submenu="" data-style-max900="position:static; box-shadow:none; min-width:0; width:100%; border-radius:0;" data-style-open="display:block;" style="box-sizing:border-box; display:none; position:absolute; top:0; left:100%; z-index:70; min-width:268px; margin:0; padding:0; list-style:none; background:#fff; box-shadow:0 10px 28px rgba(0,0,0,.18); border-radius:3px;">
+            <li style="box-sizing:border-box;"><a href="../../self-learning/laboratory/strassens-matrix-multiplication.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Strassen's Matrix Multiplication</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/laboratory/generating-combinatorial-objects.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Generating Combinatorial Objects</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/laboratory/topological-sorting.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Topological Sorting</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/laboratory/skip-lists.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Skip Lists</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/laboratory/boyer-moore-pattern-matching.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Boyer–Moore Pattern Matching</a></li><li style="box-sizing:border-box;"><a href="../../self-learning/laboratory/travelling-salesperson-problem.html" data-style-hover="color:#174c3c; background:#f2f5f0; box-shadow:inset 3px 0 0 #174c3c;" data-style-max900="width:100%; padding-left:44px;" style="box-sizing:border-box; display:block; padding:10px 16px; color:#3d4440; text-decoration:none; border-top:1px solid #edf0ec; font-size:13.6px; white-space:nowrap;">Travelling Salesperson Problem</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li data-style-max900="border-top:1px solid rgba(31,36,33,.12);" style="box-sizing:border-box; position:relative;"><a href="../../open-ended-experiment.html" data-style-hover="background:rgba(23,76,60,.08); box-shadow:inset 0 -3px 0 #174c3c; color:#174c3c;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; padding:12px 16px;" style="box-sizing:border-box; display:block; padding:22px 13px; color:#1f2421; text-decoration:none; font:inherit; font-size:14.2px; white-space:nowrap;">Open-Ended</a></li>
+    <li data-style-max900="border-top:1px solid rgba(31,36,33,.12);" style="box-sizing:border-box; position:relative;"><a href="../../learning-reflections.html" data-style-hover="background:rgba(23,76,60,.08); box-shadow:inset 0 -3px 0 #174c3c; color:#174c3c;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; padding:12px 16px;" style="box-sizing:border-box; display:block; padding:22px 13px; color:#1f2421; text-decoration:none; font:inherit; font-size:14.2px; white-space:nowrap;">Reflections</a></li>
+    <li data-style-max900="border-top:1px solid rgba(31,36,33,.12);" style="box-sizing:border-box; position:relative;"><a href="../../about-me.html" data-style-hover="background:rgba(23,76,60,.08); box-shadow:inset 0 -3px 0 #174c3c; color:#174c3c;" data-style-max1050="padding:12px 10px;" data-style-max900="width:100%; padding:12px 16px;" style="box-sizing:border-box; display:block; padding:22px 13px; color:#1f2421; text-decoration:none; font:inherit; font-size:14.2px; white-space:nowrap;">About Me</a></li>
+    <li style="box-sizing:border-box; position:relative; margin-left:6px;">
+      <button type="button" aria-label="Search portfolio" aria-expanded="false" data-search-toggle="" data-style-hover="color:#174c3c;" style="box-sizing:border-box; background:none; border:1px solid rgba(31,36,33,.30); border-radius:3px; color:#1f2421; padding:5px 10px; font-size:12.5px; cursor:pointer;">Search</button>
+      <form data-search-panel="" data-style-open="display:flex;" style="box-sizing:border-box; display:none; position:absolute; top:125%; right:0; background:#fff; padding:8px; border-radius:3px; box-shadow:0 10px 26px rgba(0,0,0,.22); gap:6px; z-index:80;">
+        <input id="site-search-input" type="search" placeholder="Search topic..." style="box-sizing:border-box; width:190px; padding:6px 9px; border:1px solid #cbd2cb; border-radius:2px; font-size:13px; color:#222;">
+        <button type="submit" style="background:#174c3c; color:#fff; border:0; border-radius:2px; padding:6px 12px; font-size:12.5px; font-weight:600; cursor:pointer;">Go</button>
+      </form>
+    </li>
+  </ul>
+</nav>
+  <div style="box-sizing:border-box; position:relative; z-index:2; max-width:920px; margin:0 auto; padding:24px 24px 40px; text-align:center;">
+    <p style="margin:0 0 10px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#174c3c; font-weight:600;">Self-Learning / Laboratory / Generating Combinatorial Objects</p>
+    <h1 style="box-sizing:border-box; color:#1f2421; font-family:Georgia,'Times New Roman',serif; font-size:clamp(1.85rem,3.6vw,2.75rem); line-height:1.12; font-weight:500; margin:0 auto; letter-spacing:-.025em;">Generating Combinatorial Objects</h1>
+    <p style="margin:10px auto 0; max-width:720px; color:#3d4440; font-size:1rem; line-height:1.6;">Laboratory Implementation &middot; Course Code: [Add Lab Code] &middot; C++ (No STL) Code, Benchmarks &amp; Comparison</p>
+    <span aria-hidden="true" style="display:block; width:64px; height:3px; background:#174c3c; margin:20px auto 0;"></span>
+  </div>
+</header>
+
+<main style="box-sizing:border-box; flex:1; width:100%; max-width:1040px; margin:34px auto 48px; padding:0 20px;">
+  <article data-style-max600="padding:24px 18px;" style="box-sizing:border-box; background:#ffffff; border:1px solid #e1e4de; border-radius:5px; padding:38px 44px; box-shadow:0 2px 10px rgba(18,24,21,0.04);">
+    <h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">1.</span>Introduction &amp; Problem Definition</h2><p style="margin:0 0 12px; font-size:15.5px; line-height:1.78; color:#262b28;">Given a distinct finite set of size <em>n</em> (and selection count <em>r</em>), systematically generate all <em>n!</em> permutations, all <em>C(n, r)</em> combinations, and all <em>2&#8319;</em> subsets without duplicates while handling empty and out-of-range inputs safely.</p><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">2.</span>Algorithm / Pseudocode</h2><pre style="background:#f4f6f3; color:#1d2420; border:1px solid #d5dbd3; border-left:4px solid #6a8d73; border-radius:0 4px 4px 0; padding:16px 20px; overflow-x:auto; font-family:Consolas,'Courier New',monospace; font-size:13.2px; line-height:1.6; margin:12px 0 18px;">PERMUTE(arr, idx):
+  IF idx == n: record arr; RETURN
+  FOR i = idx .. n-1: swap(arr[idx], arr[i]); PERMUTE(arr, idx+1); swap(arr[idx], arr[i])
+
+COMBINE(arr, r, start, cur):
+  IF len(cur) == r: record cur; RETURN
+  FOR i = start .. n - (r - len(cur)):
+      cur.push(arr[i]); COMBINE(arr, r, i+1, cur); cur.pop()
+
+SUBSETS_BITMASK(arr):
+  FOR mask = 0 .. (1 &lt;&lt; n) - 1:
+      collect elements whose bit is set in mask</pre><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">3.</span>C++ Program Implementation</h2><div data-code-wrap="" style="margin:14px 0 20px; border:1px solid #d5dbd3; border-radius:4px; overflow:hidden; background:#f4f6f3;"><div style="background:#e8ece6; border-bottom:1px solid #d5dbd3; padding:7px 14px; display:flex; justify-content:space-between; align-items:center; font-size:12.5px; font-weight:600; color:#2b3630;"><span>combinatorial.cpp &nbsp;&middot;&nbsp; C++ (No STL)</span><button type="button" onclick="copyCodeBlock(this)" style="background:#174c3c; color:#ffffff; border:0; border-radius:3px; padding:4px 10px; font-size:11.5px; font-weight:600; cursor:pointer;">Copy Code</button></div><pre style="margin:0; padding:14px 16px; overflow-x:auto; font-family:Consolas,'Courier New',monospace; font-size:12.8px; line-height:1.55; background:#f7f8f6; color:#1f2421;"><code>#include &lt;iostream&gt;
+#include &lt;ctime&gt;
+
+void swapInt(int&amp; a, int&amp; b) {
+    int tmp = a;
+    a = b;
+    b = tmp;
+}
+
+void printFixed3(double val) {
+    if (val &lt; 0.0) { std::cout &lt;&lt; &quot;-&quot;; val = -val; }
+    long scaled = static_cast&lt;long&gt;(val * 1000.0 + 0.5);
+    long whole = scaled / 1000;
+    long frac = scaled % 1000;
+    std::cout &lt;&lt; whole &lt;&lt; &quot;.&quot;;
+    if (frac &lt; 100) std::cout &lt;&lt; &quot;0&quot;;
+    if (frac &lt; 10) std::cout &lt;&lt; &quot;0&quot;;
+    std::cout &lt;&lt; frac;
+}
+
+void printArrayGroup(const int* arr, int len) {
+    std::cout &lt;&lt; &quot;{&quot;;
+    for (int i = 0; i &lt; len; ++i) {
+        std::cout &lt;&lt; arr[i];
+        if (i + 1 &lt; len) std::cout &lt;&lt; &quot;,&quot;;
+    }
+    std::cout &lt;&lt; &quot;}&quot;;
+}
+
+// Generate all permutations of arr[0..n-1] via backtracking swaps
+void genPermutations(int* arr, int n, int idx, long&amp; count, bool printOut, int printLimit) {
+    if (idx == n) {
+        ++count;
+        if (printOut &amp;&amp; count &lt;= printLimit) {
+            if (count &gt; 1) std::cout &lt;&lt; &quot; &quot;;
+            printArrayGroup(arr, n);
+        }
+        return;
+    }
+    for (int i = idx; i &lt; n; ++i) {
+        swapInt(arr[idx], arr[i]);
+        genPermutations(arr, n, idx + 1, count, printOut, printLimit);
+        swapInt(arr[idx], arr[i]); // backtrack
+    }
+}
+
+// Generate all r-combinations from arr[0..n-1] via backtracking
+void genCombinations(const int* arr, int n, int r, int start, int* cur, int curLen,
+                     long&amp; count, bool printOut, int printLimit) {
+    if (curLen == r) {
+        ++count;
+        if (printOut &amp;&amp; count &lt;= printLimit) {
+            if (count &gt; 1) std::cout &lt;&lt; &quot; &quot;;
+            printArrayGroup(cur, curLen);
+        }
+        return;
+    }
+    int need = r - curLen;
+    for (int i = start; i &lt;= n - need; ++i) {
+        cur[curLen] = arr[i];
+        genCombinations(arr, n, r, i + 1, cur, curLen + 1, count, printOut, printLimit);
+    }
+}
+
+// Generate all subsets (power set) using bitmasking
+void genSubsetsBitmask(const int* arr, int n, long&amp; count, bool printOut, int printLimit) {
+    long total = 1L &lt;&lt; n;
+    int buf[32];
+    for (long mask = 0; mask &lt; total; ++mask) {
+        ++count;
+        int sz = 0;
+        for (int bit = 0; bit &lt; n; ++bit) {
+            if (mask &amp; (1L &lt;&lt; bit)) buf[sz++] = arr[bit];
+        }
+        if (printOut &amp;&amp; count &lt;= printLimit) {
+            if (count &gt; 1) std::cout &lt;&lt; &quot; &quot;;
+            printArrayGroup(buf, sz);
+        }
+    }
+}
+
+int main() {
+    std::cout &lt;&lt; &quot;=== Test Case 1: Permutations of {1, 2, 3} ===\n&quot;;
+    int p[3] = {1, 2, 3};
+    long pCount = 0;
+    genPermutations(p, 3, 0, pCount, true, 200);
+    std::cout &lt;&lt; &quot;\nCount: &quot; &lt;&lt; pCount &lt;&lt; &quot; (expected 6)\n\n&quot;;
+
+    std::cout &lt;&lt; &quot;=== Test Case 2: Combinations C(4, 2) from {1, 2, 3, 4} ===\n&quot;;
+    int c[4] = {1, 2, 3, 4};
+    int cur[4];
+    long cCount = 0;
+    genCombinations(c, 4, 2, 0, cur, 0, cCount, true, 200);
+    std::cout &lt;&lt; &quot;\nCount: &quot; &lt;&lt; cCount &lt;&lt; &quot; (expected 6)\n\n&quot;;
+
+    std::cout &lt;&lt; &quot;=== Test Case 3: Subsets (Power Set) of {1, 2, 3} ===\n&quot;;
+    int s3[3] = {1, 2, 3};
+    long sCount = 0;
+    genSubsetsBitmask(s3, 3, sCount, true, 200);
+    std::cout &lt;&lt; &quot;\nCount: &quot; &lt;&lt; sCount &lt;&lt; &quot; (expected 8)\n\n&quot;;
+
+    std::cout &lt;&lt; &quot;=== Test Case 4: Boundary r=0 and r=n on {1,2,3} ===\n&quot;;
+    cCount = 0;
+    std::cout &lt;&lt; &quot;C(3,0) -&gt; &quot;;
+    genCombinations(s3, 3, 0, 0, cur, 0, cCount, true, 200);
+    std::cout &lt;&lt; &quot; | count: &quot; &lt;&lt; cCount &lt;&lt; &quot;\n&quot;;
+    cCount = 0;
+    std::cout &lt;&lt; &quot;C(3,3) -&gt; &quot;;
+    genCombinations(s3, 3, 3, 0, cur, 0, cCount, true, 200);
+    std::cout &lt;&lt; &quot; | count: &quot; &lt;&lt; cCount &lt;&lt; &quot;\n&quot;;
+
+    std::cout &lt;&lt; &quot;\n=== Test Case 5: Special Case n=0 Subsets &amp; r&gt;n Combinations ===\n&quot;;
+    sCount = 0;
+    std::cout &lt;&lt; &quot;Subsets of {} -&gt; &quot;;
+    genSubsetsBitmask(s3, 0, sCount, true, 200);
+    std::cout &lt;&lt; &quot; | count: &quot; &lt;&lt; sCount &lt;&lt; &quot;\n&quot;;
+    cCount = 0;
+    int rBad = 5;
+    if (rBad &gt;= 0 &amp;&amp; rBad &lt;= 3)
+        genCombinations(s3, 3, rBad, 0, cur, 0, cCount, true, 200);
+    std::cout &lt;&lt; &quot;C(3,5) guarded count: &quot; &lt;&lt; cCount &lt;&lt; &quot; (expected 0)\n\n&quot;;
+
+    std::cout &lt;&lt; &quot;=== Benchmark (ms): Permutations (n!) vs Subsets (2^n) vs Comb(n, n/2) ===\n&quot;;
+    int sizes[5] = {6, 7, 8, 9, 10};
+    for (int idx = 0; idx &lt; 5; ++idx) {
+        int n = sizes[idx];
+        int arr[12];
+        int cur2[12];
+        for (int i = 0; i &lt; n; ++i) arr[i] = i + 1;
+
+        long cntP = 0, cntS = 0, cntC = 0;
+
+        int repsP = (n &lt;= 6) ? 5000 : ((n &lt;= 7) ? 1000 : ((n &lt;= 8) ? 100 : ((n &lt;= 9) ? 15 : 3)));
+        std::clock_t t0 = std::clock();
+        for (int r = 0; r &lt; repsP; ++r) {
+            cntP = 0;
+            genPermutations(arr, n, 0, cntP, false, 0);
+        }
+        std::clock_t t1 = std::clock();
+        double msP = (1000.0 * (t1 - t0) / CLOCKS_PER_SEC) / repsP;
+
+        int repsS = (n &lt;= 8) ? 20000 : ((n &lt;= 9) ? 10000 : 5000);
+        std::clock_t s0 = std::clock();
+        for (int r = 0; r &lt; repsS; ++r) {
+            cntS = 0;
+            genSubsetsBitmask(arr, n, cntS, false, 0);
+        }
+        std::clock_t s1 = std::clock();
+        double msS = (1000.0 * (s1 - s0) / CLOCKS_PER_SEC) / repsS;
+
+        int repsC = (n &lt;= 8) ? 20000 : ((n &lt;= 9) ? 10000 : 5000);
+        std::clock_t c0 = std::clock();
+        for (int r = 0; r &lt; repsC; ++r) {
+            cntC = 0;
+            genCombinations(arr, n, n / 2, 0, cur2, 0, cntC, false, 0);
+        }
+        std::clock_t c1 = std::clock();
+        double msC = (1000.0 * (c1 - c0) / CLOCKS_PER_SEC) / repsC;
+
+        std::cout &lt;&lt; &quot;n=&quot; &lt;&lt; n &lt;&lt; &quot; perm_cnt=&quot; &lt;&lt; cntP &lt;&lt; &quot; perm_ms=&quot;; printFixed3(msP);
+        std::cout &lt;&lt; &quot; sub_cnt=&quot; &lt;&lt; cntS &lt;&lt; &quot; sub_ms=&quot;; printFixed3(msS);
+        std::cout &lt;&lt; &quot; comb_cnt=&quot; &lt;&lt; cntC &lt;&lt; &quot; comb_ms=&quot;; printFixed3(msC);
+        std::cout &lt;&lt; &quot;\n&quot;;
+    }
+    return 0;
+}</code></pre></div><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">4.</span>Sample Input &amp; Output</h2><pre style="background:#1c2320; color:#dde7df; border:1px solid #111714; border-radius:4px; padding:16px 20px; overflow-x:auto; font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.6; margin:12px 0 18px;">=== Test Case 1: Permutations of {1, 2, 3} ===
+{1,2,3} {1,3,2} {2,1,3} {2,3,1} {3,2,1} {3,1,2}
+Count: 6 (expected 6)
+
+=== Test Case 2: Combinations C(4, 2) from {1, 2, 3, 4} ===
+{1,2} {1,3} {1,4} {2,3} {2,4} {3,4}
+Count: 6 (expected 6)
+
+=== Test Case 3: Subsets (Power Set) of {1, 2, 3} ===
+{} {1} {2} {1,2} {3} {1,3} {2,3} {1,2,3}
+Count: 8 (expected 8)
+
+=== Test Case 4: Boundary r=0 and r=n on {1,2,3} ===
+C(3,0) -&gt; {} | count: 1
+C(3,3) -&gt; {1,2,3} | count: 1
+
+=== Test Case 5: Special Case n=0 Subsets &amp; r&gt;n Combinations ===
+Subsets of {} -&gt; {} | count: 1
+C(3,5) guarded count: 0 (expected 0)
+
+=== Benchmark (ms): Permutations (n!) vs Subsets (2^n) vs Comb(n, n/2) ===
+n=6 perm_cnt=720 perm_ms=0.014 sub_cnt=64 sub_ms=0.001 comb_cnt=20 comb_ms=0.001
+n=7 perm_cnt=5040 perm_ms=0.100 sub_cnt=128 sub_ms=0.002 comb_cnt=35 comb_ms=0.001
+n=8 perm_cnt=40320 perm_ms=0.800 sub_cnt=256 sub_ms=0.004 comb_cnt=70 comb_ms=0.001
+n=9 perm_cnt=362880 perm_ms=8.000 sub_cnt=512 sub_ms=0.007 comb_cnt=126 comb_ms=0.001
+n=10 perm_cnt=3628800 perm_ms=76.667 sub_cnt=1024 sub_ms=0.018 comb_cnt=252 comb_ms=0.004</pre><div style="border:1px dashed #a9b2aa; background:#fafbf9; padding:14px 18px; margin:14px 0; text-align:center; font-size:13.5px; color:#5c645f; border-radius:4px;">Screenshot placeholder: attach local terminal output from running <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">./combinatorial</code> here.</div><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">5.</span>Dry Run / Execution Trace — C(4, 2)</h2><ul style="margin:8px 0 14px; padding-left:24px; font-size:15.5px; line-height:1.78; color:#262b28;"><li style="margin-bottom:6px;">Start with <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">1</code> (need = 1, i = 1..3): produces <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">{1,2}, {1,3}, {1,4}</code>.</li><li style="margin-bottom:6px;">Start with <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">2</code> (need = 1, i = 2..3): produces <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">{2,3}, {2,4}</code>.</li><li style="margin-bottom:6px;">Start with <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">3</code> (need = 1, i = 3..3): produces <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">{3,4}</code>.</li><li style="margin-bottom:6px;">Start index <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">3</code> for element <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">4</code> is pruned since <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">3 &gt; 4 - 2 = 2</code>. Total = <strong>6</strong>.</li></ul><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">6.</span>Test Cases (Normal, Boundary &amp; Special)</h2><div style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse; margin:14px 0 18px; font-size:14.2px; background:#ffffff; border:1px solid #e1e4de;"><thead><tr><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">ID</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">Category</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">Case</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">Expected</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">Actual</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">Status</th></tr></thead><tbody><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">TC1</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">Normal</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">Permutations of {1,2,3}</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">6</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">6</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;"><span style="display:inline-block; background:#e6efe7; color:#174c3c; border:1px solid #bfd3c2; padding:2px 9px; border-radius:3px; font-size:11.5px; font-weight:700; letter-spacing:0.04em;">PASS</span></td></tr><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">TC2</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">Normal</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">Combinations C(4,2)</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">6</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">6</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;"><span style="display:inline-block; background:#e6efe7; color:#174c3c; border:1px solid #bfd3c2; padding:2px 9px; border-radius:3px; font-size:11.5px; font-weight:700; letter-spacing:0.04em;">PASS</span></td></tr><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">TC3</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">Normal</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">Subsets of {1,2,3}</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">8</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">8</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;"><span style="display:inline-block; background:#e6efe7; color:#174c3c; border:1px solid #bfd3c2; padding:2px 9px; border-radius:3px; font-size:11.5px; font-weight:700; letter-spacing:0.04em;">PASS</span></td></tr><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">TC4</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">Boundary</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">C(3,0) and C(3,3)</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">1 and 1</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">1 and 1</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;"><span style="display:inline-block; background:#e6efe7; color:#174c3c; border:1px solid #bfd3c2; padding:2px 9px; border-radius:3px; font-size:11.5px; font-weight:700; letter-spacing:0.04em;">PASS</span></td></tr><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">TC5</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">Special</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">Subsets of {}, C(3,5)</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">1 ({}), 0</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">1 ({}), 0</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;"><span style="display:inline-block; background:#e6efe7; color:#174c3c; border:1px solid #bfd3c2; padding:2px 9px; border-radius:3px; font-size:11.5px; font-weight:700; letter-spacing:0.04em;">PASS</span></td></tr></tbody></table></div><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">7.</span>Time Complexity Analysis</h2><p style="margin:0 0 12px; font-size:15.5px; line-height:1.78; color:#262b28;">Permutations: <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">&Theta;(n &middot; n!)</code> (output-bound). Combinations: <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">&Theta;(r &middot; C(n, r))</code>. Subsets: <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">&Theta;(n &middot; 2&#8319;)</code>.</p><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">8.</span>Space Complexity Analysis</h2><p style="margin:0 0 12px; font-size:15.5px; line-height:1.78; color:#262b28;">Auxiliary storage excluding outputs: <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">O(n)</code> stack for permutations, <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">O(r)</code> for combinations, <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">O(1)</code> iterative for bitmask subsets.</p><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">9.</span>Performance Observation (Table &amp; Graph)</h2><div style="background:#f7f5ef; border-left:3px solid #8c7a5b; padding:12px 16px; margin:14px 0; font-size:14px; line-height:1.65; color:#423c31;"><strong>Measurement Environment:</strong> Timings and console outputs were captured by compiling the plain C++ source (no STL containers or helper libraries; only <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">&lt;iostream&gt;</code> and <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">&lt;ctime&gt;</code>) with <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">g++ 12.2.0 -O2 -Wall -Wextra</code> (verified warning-free with <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">-std=c++98 -Wpedantic</code>) on Linux. Short runs are averaged across multiple repetitions to smooth <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">clock()</code> granularity. Re-run locally on your machine if faculty requests personal terminal screenshots.</div><div style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse; margin:14px 0 18px; font-size:14.2px; background:#ffffff; border:1px solid #e1e4de;"><thead><tr><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">n</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">Permutations (n!)</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">Perm Time (ms)</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">Subsets (2&#8319;)</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">Subset Time (ms)</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">C(n, n/2)</th><th style="background:#174c3c; color:#ffffff; text-align:left; padding:10px 13px; font-weight:600; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,Helvetica,sans-serif; letter-spacing:0.01em; border-bottom:2px solid #10382c;">Comb Time (ms)</th></tr></thead><tbody><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">6</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">720</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">0.014</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">64</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">0.001</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">20</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">0.001</td></tr><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">7</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">5040</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">0.100</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">128</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">0.002</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">35</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">0.001</td></tr><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">8</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">40320</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">0.800</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">256</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">0.004</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">70</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">0.001</td></tr><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">9</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">362880</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">8.000</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">512</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">0.007</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">126</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; background:#fafbf9; color:#262b28; vertical-align:top; line-height:1.55;">0.001</td></tr><tr><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">10</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">3628800</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">76.667</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">1024</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">0.018</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">252</td><td style="padding:9px 13px; border-bottom:1px solid #e1e4de; color:#262b28; vertical-align:top; line-height:1.55;">0.004</td></tr></tbody></table></div><svg viewBox="0 0 680 275" width="100%" style="max-width:680px;height:auto;display:block;margin:14px auto;background:#fafbf9;border:1px solid #e1e4de;border-radius:4px;" xmlns="http://www.w3.org/2000/svg">
+<text x="340.0" y="24" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="#174c3c">Combinatorial Growth: Permutations (n!) vs Subsets (2ⁿ) vs C(n, n/2)</text>
+<line x1="64" y1="219.0" x2="656" y2="219.0" stroke="#e3e6e0" stroke-width="1"/>
+<text x="55" y="223.0" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#5c645f">0</text>
+<line x1="64" y1="175.2" x2="656" y2="175.2" stroke="#e3e6e0" stroke-width="1"/>
+<text x="55" y="179.2" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#5c645f">22</text>
+<line x1="64" y1="131.5" x2="656" y2="131.5" stroke="#e3e6e0" stroke-width="1"/>
+<text x="55" y="135.5" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#5c645f">44</text>
+<line x1="64" y1="87.8" x2="656" y2="87.8" stroke="#e3e6e0" stroke-width="1"/>
+<text x="55" y="91.8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#5c645f">66</text>
+<line x1="64" y1="44.0" x2="656" y2="44.0" stroke="#e3e6e0" stroke-width="1"/>
+<text x="55" y="48.0" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#5c645f">88</text>
+<line x1="64" y1="44" x2="64" y2="219" stroke="#8d9690" stroke-width="1.1"/>
+<line x1="64" y1="219" x2="656" y2="219" stroke="#8d9690" stroke-width="1.1"/>
+<text transform="rotate(-90)" x="-131.5" y="17" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#5c645f">Time (ms)</text>
+<text x="64.0" y="237" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#464d49">n=6</text>
+<text x="212.0" y="237" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#464d49">n=7</text>
+<text x="360.0" y="237" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#464d49">n=8</text>
+<text x="508.0" y="237" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#464d49">n=9</text>
+<text x="656.0" y="237" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#464d49">n=10</text>
+<path d="M64.0,219.0 L212.0,218.8 L360.0,217.4 L508.0,203.1 L656.0,66.8" fill="none" stroke="#262b28" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="219.0" r="3.8" fill="#262b28" stroke="#fff" stroke-width="1.2"><title>Permutations (n!): 0.014</title></circle>
+<circle cx="212.0" cy="218.8" r="3.8" fill="#262b28" stroke="#fff" stroke-width="1.2"><title>Permutations (n!): 0.1</title></circle>
+<circle cx="360.0" cy="217.4" r="3.8" fill="#262b28" stroke="#fff" stroke-width="1.2"><title>Permutations (n!): 0.8</title></circle>
+<circle cx="508.0" cy="203.1" r="3.8" fill="#262b28" stroke="#fff" stroke-width="1.2"><title>Permutations (n!): 8.0</title></circle>
+<circle cx="656.0" cy="66.8" r="3.8" fill="#262b28" stroke="#fff" stroke-width="1.2"><title>Permutations (n!): 76.667</title></circle>
+<path d="M64.0,219.0 L212.0,219.0 L360.0,219.0 L508.0,219.0 L656.0,219.0" fill="none" stroke="#174c3c" stroke-width="2.2" stroke-dasharray="6,3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="219.0" r="3.8" fill="#174c3c" stroke="#fff" stroke-width="1.2"><title>Subsets (2ⁿ): 0.001</title></circle>
+<circle cx="212.0" cy="219.0" r="3.8" fill="#174c3c" stroke="#fff" stroke-width="1.2"><title>Subsets (2ⁿ): 0.002</title></circle>
+<circle cx="360.0" cy="219.0" r="3.8" fill="#174c3c" stroke="#fff" stroke-width="1.2"><title>Subsets (2ⁿ): 0.004</title></circle>
+<circle cx="508.0" cy="219.0" r="3.8" fill="#174c3c" stroke="#fff" stroke-width="1.2"><title>Subsets (2ⁿ): 0.007</title></circle>
+<circle cx="656.0" cy="219.0" r="3.8" fill="#174c3c" stroke="#fff" stroke-width="1.2"><title>Subsets (2ⁿ): 0.018</title></circle>
+<path d="M64.0,219.0 L212.0,219.0 L360.0,219.0 L508.0,219.0 L656.0,219.0" fill="none" stroke="#8c7a5b" stroke-width="2.2" stroke-dasharray="2,3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="219.0" r="3.8" fill="#8c7a5b" stroke="#fff" stroke-width="1.2"><title>Combinations C(n,n/2): 0.001</title></circle>
+<circle cx="212.0" cy="219.0" r="3.8" fill="#8c7a5b" stroke="#fff" stroke-width="1.2"><title>Combinations C(n,n/2): 0.001</title></circle>
+<circle cx="360.0" cy="219.0" r="3.8" fill="#8c7a5b" stroke="#fff" stroke-width="1.2"><title>Combinations C(n,n/2): 0.001</title></circle>
+<circle cx="508.0" cy="219.0" r="3.8" fill="#8c7a5b" stroke="#fff" stroke-width="1.2"><title>Combinations C(n,n/2): 0.001</title></circle>
+<circle cx="656.0" cy="219.0" r="3.8" fill="#8c7a5b" stroke="#fff" stroke-width="1.2"><title>Combinations C(n,n/2): 0.004</title></circle>
+<line x1="64.0" y1="257" x2="82.0" y2="257" stroke="#262b28" stroke-width="2.6"/>
+<text x="88.0" y="261" font-family="Segoe UI,Arial,sans-serif" font-size="11" fill="#2b302d">Permutations (n!)</text>
+<line x1="217.1" y1="257" x2="235.1" y2="257" stroke="#174c3c" stroke-width="2.6" stroke-dasharray="6,3"/>
+<text x="241.1" y="261" font-family="Segoe UI,Arial,sans-serif" font-size="11" fill="#2b302d">Subsets (2ⁿ)</text>
+<line x1="338.7" y1="257" x2="356.7" y2="257" stroke="#8c7a5b" stroke-width="2.6" stroke-dasharray="2,3"/>
+<text x="362.7" y="261" font-family="Segoe UI,Arial,sans-serif" font-size="11" fill="#2b302d">Combinations C(n,n/2)</text>
+</svg><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">10.</span>Comparison with Alternative Approaches</h2><p style="margin:0 0 12px; font-size:15.5px; line-height:1.78; color:#262b28;">Pruning in combination generation avoids exploring dead-end suffixes compared to naive generate-and-filter recursion. For permutations, an iterative lexicographic algorithm (pivot-swap-reverse) uses <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">O(1)</code> extra space and handles duplicates naturally, whereas recursive swap backtracking avoids array scanning per step and keeps the call structure concise without any STL helpers. Bitmask subset generation eliminates recursion overhead entirely for small <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">n</code>.</p><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">11.</span>Brief Conclusion</h2><p style="margin:0 0 12px; font-size:15.5px; line-height:1.78; color:#262b28;">Increasing <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">n</code> from 6 to 10 scaled permutation runtime by ~5,476&times; (0.014 ms to 76.667 ms), sharply illustrating factorial growth beside exponential subset generation (0.001 ms to 0.018 ms) and binomial combinations (0.001 ms to 0.004 ms). Every boundary and guard condition passed cleanly in plain zero-STL C++.</p><h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;">References</h2><ul style="margin:8px 0 14px; padding-left:24px; font-size:15.5px; line-height:1.78; color:#262b28;"><li style="margin-bottom:6px;">Anany Levitin, <em>Introduction to the Design and Analysis of Algorithms</em>, Chapter 5 (Decrease-and-Conquer / Combinatorial Objects).</li><li style="margin-bottom:6px;">Donald E. Knuth, <em>The Art of Computer Programming, Vol. 4A</em>, Fascicles 2 &amp; 3.</li><li style="margin-bottom:6px;">Source file: <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">cpp_sources/combinatorial.cpp</code> (upload to Google Drive / GitHub with &ldquo;Anyone with the link can view&rdquo; and paste share link here).</li></ul></main>
+
+<footer style="box-sizing:border-box; background:#1c2320; color:rgba(255,255,255,.78); text-align:center; padding:22px 20px; font-size:13.2px; border-top:3px solid #174c3c;">
+  <p style="margin:0 0 4px;"><strong style="color:#fff; font-family:Georgia,'Times New Roman',serif; letter-spacing:.02em;">Amogh Adinavar</strong> (456_AmoghAdinavar) &nbsp;&middot;&nbsp; USN: 01FE25BCS291 &nbsp;&middot;&nbsp; Roll No. 456 (Div D)</p>
+  <p style="margin:0; color:rgba(255,255,255,.6);">Design and Analysis of Algorithms Portfolio &middot; Semester III &middot; KLE Technological University, Hubballi &middot; &copy; <span id="year">2026</span></p>
+</footer>
+
+</body>
+</html>
