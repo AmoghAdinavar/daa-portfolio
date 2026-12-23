@@ -8,13 +8,13 @@ Responsive multi-page portfolio for the Semester III Design and Analysis of Algo
 - **Zero STL in Lab Code (+ Open-Ended):** All 7 `.cpp` files rewritten using manual data structures and `<iostream>` + `<ctime>` only (`<iostream>` only for `lcs_diff_engine.cpp`), verified warning-free with `g++ -std=c++98 -O2 -Wall -Wextra -Wpedantic`. Skip Lists now compares against a hand-written balanced AVL Tree; TSP Branch-and-Bound uses a manual binary min-heap and recursive brute force.
 - **Exact Guideline Order (1–11):** Lab pages reordered so `4. Sample Input & Output`, `5. Dry Run / Execution Trace`, and `6. Test Cases` match Section 2 of the submission guidelines, with standalone `References` sections added to Theory, Lab, and Open-Ended pages.
 - **About Me Page Removed:** Removed the deleted profile page, stripped its top-bar navigation link from all 20 remaining HTML pages, removed its homepage card, and moved every `References` block cleanly inside the main card (with Lab Prev/Next navigation restored).
-- **RollNo_Name & Course Code:** Added `456_AmoghAdinavar` branding and `[Add Theory Code]` / `[Add Lab Code]` slots. (In the 2024–25 ESA timetable, `24ECSC205` was DAA; confirm your 2026 Semester III codes on Contineo / syllabus before submitting.)
+- **RollNo_Name & Course Code:** Added `456_AmoghAdinavar` branding and `26ECSC205` / `26ECSC205` slots. (In the 2024–25 ESA timetable, `24ECSC205` was DAA; confirm your 2026 Semester III codes on Contineo / syllabus before submitting.)
 
 ## Quick Find-and-Replace Before Submitting
 Open `DAA-Portfolio-Classic` in VS Code, press `Ctrl+Shift+H`, and replace:
-- `[Add Theory Code]` with your confirmed DAA Theory course code
-- `[Add Lab Code]` with your confirmed Algorithms Lab course code
-- `[Add Theory/Lab Code]` with both codes
+- `26ECSC205` with your confirmed DAA Theory course code
+- `26ECSC205` with your confirmed Algorithms Lab course code
+- `26ECSC205` with both codes
 
 ## Folder Layout
 - `index.html`, `introduction.html`, `open-ended-experiment.html`, `learning-reflections.html`

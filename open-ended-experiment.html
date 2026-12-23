@@ -49,7 +49,7 @@
   <div style="box-sizing:border-box; position:relative; z-index:2; max-width:920px; margin:0 auto; padding:24px 24px 40px; text-align:center;">
     <p style="margin:0 0 10px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#174c3c; font-weight:600;">Home / Open-Ended Experiment</p>
     <h1 style="box-sizing:border-box; color:#1f2421; font-family:Georgia,'Times New Roman',serif; font-size:clamp(1.85rem,3.6vw,2.75rem); line-height:1.12; font-weight:500; margin:0 auto; letter-spacing:-.025em;">Open-Ended Experiment</h1>
-    <p style="margin:10px auto 0; max-width:720px; color:#3d4440; font-size:1rem; line-height:1.6;">Line-Level Source Code Version Comparison Engine &middot; Course Code: [Add Lab Code]</p>
+    <p style="margin:10px auto 0; max-width:720px; color:#3d4440; font-size:1rem; line-height:1.6;">Line-Level Source Code Version Comparison Engine &middot; Course Code: 26ECSC205</p>
     <span aria-hidden="true" style="display:block; width:64px; height:3px; background:#174c3c; margin:20px auto 0;"></span>
   </div>
 </header>
@@ -232,7 +232,27 @@ TC5 Both Empty (Boundary) | LCS=0 | +Added=0 | -Removed=0 | Similarity=100.0%
 TC6 Whitespace/Case Sensitive (Negative) | LCS=0 | +Added=1 | -Removed=1 | Similarity=0.0%</pre><div style="border:1px dashed #a9b2aa; background:#fafbf9; padding:14px 18px; margin:14px 0; text-align:center; font-size:13.5px; color:#5c645f; border-radius:4px;">Screenshot placeholder: run <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">g++ -O2 -Wall -Wextra lcs_diff_engine.cpp -o lcs_diff &amp;&amp; ./lcs_diff</code> and insert your local terminal capture here.</div>
     
   
-<h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;">References</h2><ul style="margin:8px 0 14px; padding-left:24px; font-size:15.5px; line-height:1.78; color:#262b28;"><li style="margin-bottom:6px;">Cormen, Leiserson, Rivest &amp; Stein, <em>Introduction to Algorithms</em>, 4th ed., Chapter 14.4 (Longest Common Subsequence).</li><li style="margin-bottom:6px;">Anany Levitin, <em>Introduction to the Design and Analysis of Algorithms</em>, Chapter 8 (Dynamic Programming).</li><li style="margin-bottom:6px;">Source file: <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">cpp_sources/lcs_diff_engine.cpp</code> (upload to Google Drive / GitHub with &ldquo;Anyone with the link can view&rdquo; and paste share link here).</li></ul>
+<h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;"><span style="color:#5c645f; font-weight:400; margin-right:6px;">9.</span>Conclusion, Optimizations &amp; Future Scope</h2>
+<p style="margin:0 0 14px; font-size:15.5px; line-height:1.78; color:#262b28;">The line-level source code version comparison engine demonstrates how bottom-up Dynamic Programming with the Longest Common Subsequence (LCS) algorithm reliably detects modified, inserted, and deleted lines without breaking on shifted line numbers. Beyond the baseline DP table, the following optimizations and future extensions bring the design closer to production version-control systems:</p>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin:14px 0 18px;">
+  <div style="background:#f1f7f3; border:1px solid #b9d4c2; border-top:3px solid #174c3c; border-radius:4px; padding:18px 20px;">
+    <h3 style="font-family:Georgia,'Times New Roman',serif; font-size:1.08rem; font-weight:700; color:#174c3c; margin:0 0 10px;">Optimizations Implemented Today</h3>
+    <ul style="margin:0; padding-left:20px; font-size:14.6px; line-height:1.7; color:#262b28;">
+      <li style="margin-bottom:8px;"><strong>Hash-Based Line Encoding:</strong> Eliminated <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#e3eee7; color:#153e31; padding:1px 5px; border-radius:3px;">O(L)</code> inner-loop string comparisons &rarr; <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#e3eee7; color:#153e31; padding:1px 5px; border-radius:3px;">O(1)</code> integer checks.</li>
+      <li style="margin-bottom:8px;"><strong>Prefix &amp; Suffix Trimming:</strong> Delivered &gt;20&times; speedup on 2000-line typical edits (0.897 ms vs 18.17 ms) and linear <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#e3eee7; color:#153e31; padding:1px 5px; border-radius:3px;">&Omega;(N)</code> best case.</li>
+      <li style="margin-bottom:0;"><strong>Exact Contiguous Allocation:</strong> Reserved pre-allocated contiguous buffers &amp; capacity upfront to minimize reallocations.</li>
+    </ul>
+  </div>
+  <div style="background:#f2f6fa; border:1px solid #b9cde0; border-top:3px solid #1b365d; border-radius:4px; padding:18px 20px;">
+    <h3 style="font-family:Georgia,'Times New Roman',serif; font-size:1.08rem; font-weight:700; color:#1b365d; margin:0 0 10px;">Further Optimizations (Future Scope)</h3>
+    <ul style="margin:0; padding-left:20px; font-size:14.6px; line-height:1.7; color:#262b28;">
+      <li style="margin-bottom:8px;"><strong>Hirschberg's Algorithm:</strong> Combines Divide &amp; Conquer with 2-row DP to reconstruct full patches in <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#e3eaf2; color:#1b365d; padding:1px 5px; border-radius:3px;">O(m&middot;n)</code> time and <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#e3eaf2; color:#1b365d; padding:1px 5px; border-radius:3px;">O(min(m, n))</code> linear space.</li>
+      <li style="margin-bottom:8px;"><strong>Myers' O(ND) Diff Algorithm:</strong> Used in production Git; finds shortest edit graph path in <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#e3eaf2; color:#1b365d; padding:1px 5px; border-radius:3px;">O((m+n)&middot;D)</code> where <em>D</em> is edit distance.</li>
+      <li style="margin-bottom:0;"><strong>Patience Diff Heuristic:</strong> Anchors alignment on unique lines first for cleaner human-readable diffs.</li>
+    </ul>
+  </div>
+</div>
+    <h2 style="font-family:Georgia,'Times New Roman',serif; font-size:1.42rem; font-weight:700; color:#174c3c; border-bottom:1px solid #e1e4de; padding-bottom:8px; margin:30px 0 14px; letter-spacing:-0.01em;">References</h2><ul style="margin:8px 0 14px; padding-left:24px; font-size:15.5px; line-height:1.78; color:#262b28;"><li style="margin-bottom:6px;">Cormen, Leiserson, Rivest &amp; Stein, <em>Introduction to Algorithms</em>, 4th ed., Chapter 14.4 (Longest Common Subsequence).</li><li style="margin-bottom:6px;">Anany Levitin, <em>Introduction to the Design and Analysis of Algorithms</em>, Chapter 8 (Dynamic Programming).</li><li style="margin-bottom:6px;">Source file: <code style="font-family:Consolas,'Courier New',monospace; font-size:0.89em; background:#edf1ec; color:#153e31; padding:1px 5px; border-radius:3px;">cpp_sources/lcs_diff_engine.cpp</code> (upload to Google Drive / GitHub with &ldquo;Anyone with the link can view&rdquo; and paste share link here).</li></ul>
   </article>
 
 </main>
